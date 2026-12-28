@@ -1,13 +1,19 @@
 #!/bin/sh
 # Rinci user-local installer — no sudo required.
 # Usage: ./install.sh [--skip-build]
+# In a release tarball the prebuilt ./rinci binary is used as-is;
+# from a source checkout it builds with cargo tauri first.
 set -eu
 
 cd "$(dirname "$0")"
 
-BIN="src-tauri/target/release/rinci"
+if [ -x "./rinci" ]; then
+    BIN="./rinci"
+else
+    BIN="src-tauri/target/release/rinci"
+fi
 
-if [ "${1:-}" != "--skip-build" ]; then
+if [ "$BIN" != "./rinci" ] && [ "${1:-}" != "--skip-build" ]; then
     export PATH="$HOME/.cargo/bin:$PATH"
     if ! command -v cargo-tauri >/dev/null 2>&1; then
         echo "cargo-tauri not found. Install it with:" >&2
