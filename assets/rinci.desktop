@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Rinci
+Comment=Kelola dan hapus aplikasi
+Comment[en]=Manage and uninstall applications
+Exec=rinci
+Icon=rinci
+Terminal=false
+Categories=System;Utility;
+StartupWMClass=rinci

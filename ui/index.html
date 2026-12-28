@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rinci</title>
+<style>
+:root{
+  --bg:#101218; --sidebar:#0a0c11; --panel:#14161e; --panel2:#1a1d27; --row-hover:#171a23;
+  --selected:#1c3355; --border:#242833; --border2:#2d3242;
+  --text:#f2f4f8; --muted:#9aa3b2; --faint:#6b7385;
+  --accent:#7db4fc; --accent-strong:#5b9cf5; --accent-ink:#0b1526;
+  --red:#f26d6d; --red-bg:#3a1d22; --red-bg-hover:#47242b;
+  --teal:#2dd4bf; --purple:#a78bfa; --yellow:#f5c542; --blue:#60a5fa;
+  --shadow:0 18px 50px rgba(0,0,0,.5);
+  --radius:12px;
+}
+html[data-theme="light"]{
+  --bg:#f4f5f8; --sidebar:#e9ebf0; --panel:#ffffff; --panel2:#eef0f4; --row-hover:#eef1f6;
+  --selected:#d7e6fc; --border:#dde1e9; --border2:#c9cfdb;
+  --text:#161a22; --muted:#5b6474; --faint:#8a93a5;
+  --accent:#2563eb; --accent-strong:#2563eb; --accent-ink:#ffffff;
+  --red:#c62828; --red-bg:#fbe3e3; --red-bg-hover:#f6cfcf;
+  --shadow:0 18px 50px rgba(30,40,70,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Inter","Noto Sans","Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font:inherit;color:inherit}
+svg{display:block}
+#app{display:grid;grid-template-columns:224px 1fr;height:100vh}
+/* ---------- sidebar ---------- */
+#sidebar{background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:18px 14px 16px;min-height:0}
+.logo{display:flex;align-items:center;gap:10px;padding:2px 6px 20px}
+.logo b{font-size:21px;letter-spacing:-.02em}
+.nav-label{font-size:12px;font-weight:600;color:var(--muted);padding:6px 8px 8px}
+.nav-item{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:9px 10px;border-radius:9px;color:var(--muted);font-weight:500;margin-bottom:2px}
+.nav-item:hover{background:var(--row-hover);color:var(--text)}
+.nav-item.active{background:var(--selected);color:var(--accent)}
+.nav-item .count{margin-left:auto;font-size:12.5px;color:var(--faint)}
+.nav-item.active .count{color:var(--accent)}
+.nav-sep{height:1px;background:var(--border);margin:16px 4px}
+.src-dot{width:18px;height:18px;display:grid;place-items:center;flex:none}
+#sidebar .spacer{flex:1}
+.side-foot{border-top:1px solid var(--border);padding-top:14px;margin-top:10px}
+.os-row{display:flex;gap:10px;align-items:center;padding:0 4px 14px}
+.os-row b{font-size:14px;display:block}
+.os-row span{font-size:12px;color:var(--muted)}
+.storage-line{display:flex;justify-content:space-between;align-items:baseline;padding:0 4px}
+.storage-line span{font-size:12.5px;color:var(--muted)}
+.storage-line b{font-size:14px}
+.storage-bar{display:flex;gap:3px;height:5px;margin:8px 4px 7px}
+.storage-bar i{border-radius:3px;min-width:4px}
+.storage-note{font-size:11.5px;color:var(--faint);padding:0 4px}
+/* ---------- main ---------- */
+#main{display:flex;flex-direction:column;min-width:0;min-height:0}
+#topbar{height:62px;flex:none;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--border)}
+.search{flex:0 1 460px;display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--border2);border-radius:10px;padding:0 10px 0 13px;height:40px;color:var(--faint)}
+.search:focus-within{border-color:var(--accent-strong)}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--text);min-width:0}
+.search input::placeholder{color:var(--faint)}
+.kbd{font-size:11px;background:var(--panel2);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;color:var(--muted);flex:none}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
+.icon-btn{width:38px;height:38px;border-radius:9px;display:grid;place-items:center;color:var(--muted)}
+.icon-btn:hover{background:var(--row-hover);color:var(--text)}
+.icon-btn.spinning svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.win-sep{width:1px;height:26px;background:var(--border);margin:0 8px}
+#content{flex:1;display:flex;min-height:0;position:relative}
+#center{flex:1;min-width:0;display:flex;flex-direction:column;padding:20px 26px 12px;overflow:hidden}
+.page-head{display:flex;align-items:flex-start;gap:16px}
+.page-head h1{font-size:27px;letter-spacing:-.02em}
+.page-sub{color:var(--muted);margin-top:5px}
+.head-tools{margin-left:auto;display:flex;gap:10px;align-items:center;flex:none}
+.dropdown{position:relative}
+.drop-btn{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--border2);border-radius:10px;padding:9px 14px;font-weight:500}
+.drop-btn:hover{border-color:var(--faint)}
+.drop-menu{position:absolute;right:0;top:calc(100% + 6px);background:var(--panel2);border:1px solid var(--border2);border-radius:11px;box-shadow:var(--shadow);padding:5px;min-width:210px;z-index:60;display:none}
+.drop-menu.show{display:block}
+.drop-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 11px;border-radius:8px;color:var(--muted)}
+.drop-item:hover{background:var(--row-hover);color:var(--text)}
+.drop-item.sel{color:var(--accent)}
+.drop-item .check{margin-left:auto}
+.seg{display:flex;background:var(--panel);border:1px solid var(--border2);border-radius:10px;padding:3px}
+.seg button{width:38px;height:32px;border-radius:7px;display:grid;place-items:center;color:var(--muted)}
+.seg button.on{background:var(--selected);color:var(--accent)}
+/* tabel */
+.table-wrap{flex:1;overflow-y:auto;margin-top:16px;min-height:0;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse}
+thead th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:11px 12px;background:var(--panel);position:sticky;top:0;z-index:2}
+thead th:first-child{border-radius:10px 0 0 10px;width:44px}
+thead th:last-child{border-radius:0 10px 10px 0;text-align:right}
+tbody td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--row-hover)}
+tbody tr.selected{background:var(--selected)}
+tbody tr.selected td{border-bottom-color:transparent}
+td.size,th.size{text-align:right;font-weight:600;white-space:nowrap}
+td.muted{color:var(--muted);white-space:nowrap}
+.app-cell{display:flex;align-items:center;gap:13px;min-width:0}
+.app-icon{width:40px;height:40px;border-radius:10px;flex:none;display:grid;place-items:center;overflow:hidden}
+.app-icon img{width:100%;height:100%;object-fit:contain}
+.app-icon.mono{color:#fff;font-weight:700;font-size:17px}
+.app-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-ver{font-size:12.5px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.src-cell{display:flex;align-items:center;gap:8px;color:var(--muted);white-space:nowrap}
+.checkbox{width:19px;height:19px;border:1.6px solid var(--border2);border-radius:5px;display:grid;place-items:center;flex:none;background:transparent;color:#fff}
+.checkbox.on{background:var(--accent-strong);border-color:var(--accent-strong)}
+.checkbox svg{opacity:0}
+.checkbox.on svg{opacity:1}
+.pager{flex:none;display:flex;align-items:center;gap:6px;padding-top:13px;color:var(--muted)}
+.pager .pages{margin-left:auto;display:flex;gap:4px;align-items:center}
+.page-btn{min-width:34px;height:34px;padding:0 8px;border-radius:8px;color:var(--muted);display:grid;place-items:center}
+.page-btn:hover{background:var(--row-hover);color:var(--text)}
+.page-btn.on{background:var(--selected);color:var(--accent);font-weight:700}
+.page-btn:disabled{opacity:.35;cursor:default}
+/* kisi */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:4px 2px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px 14px 14px;text-align:center;cursor:pointer;position:relative}
+.card:hover{border-color:var(--border2)}
+.card.selected{border-color:var(--accent-strong);background:var(--selected)}
+.card .checkbox{position:absolute;top:10px;left:10px}
+.card .app-icon{width:56px;height:56px;margin:2px auto 11px;border-radius:14px}
+.card .app-icon.mono{font-size:24px}
+.card .app-name{font-size:13.5px}
+.card .meta{font-size:12px;color:var(--muted);margin-top:3px}
+.card .sz{font-weight:700;margin-top:8px;font-size:13px}
+/* kosong / muat */
+.empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:40px}
+.empty h2{color:var(--text);font-size:19px}
+.empty .big-ic{width:64px;height:64px;border-radius:18px;background:var(--panel);display:grid;place-items:center;color:var(--faint);margin-bottom:6px}
+.spinner{width:34px;height:34px;border:3px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+/* ---------- panel detail ---------- */
+#detail{width:302px;flex:none;border-left:1px solid var(--border);padding:22px 22px 18px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column}
+#detail h2{font-size:16px;margin-bottom:20px}
+.detail-icon{width:84px;height:84px;flex:none;align-self:center;margin:4px auto 14px;border-radius:20px;display:grid;place-items:center;overflow:hidden}
+.detail-icon img{width:100%;height:100%;object-fit:contain}
+.detail-icon.mono{color:#fff;font-weight:700;font-size:36px}
+.detail-name{text-align:center;font-size:21px;font-weight:700;letter-spacing:-.01em}
+.detail-sub{text-align:center;color:var(--muted);margin-top:4px;font-size:13px}
+.detail-rows{margin-top:22px;border-top:1px solid var(--border);padding-top:6px}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:8px 0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:600;text-align:right;word-break:break-all}
+.storage-head{display:flex;justify-content:space-between;align-items:baseline;margin:20px 0 10px}
+.storage-head b:first-child{font-size:15px}
+.seg-bar{display:flex;gap:3px;height:7px;margin-bottom:14px}
+.seg-bar i{border-radius:4px;min-width:5px}
+.legend{display:flex;align-items:center;gap:9px;padding:5px 0;color:var(--muted)}
+.legend i{width:8px;height:8px;border-radius:50%;flex:none}
+.legend b{margin-left:auto;color:var(--text);font-weight:600}
+.link-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:14px 2px;border-top:1px solid var(--border);font-weight:500;margin-top:8px}
+.link-row:hover{color:var(--accent)}
+.link-row .chev{margin-left:auto;color:var(--faint)}
+.link-row .badge{white-space:nowrap;margin-left:auto;background:var(--panel2);border:1px solid var(--border2);border-radius:20px;padding:1px 9px;font-size:12px;color:var(--muted)}
+.link-row .badge + .chev{margin-left:8px}
+.danger-btn{margin-top:auto;width:100%;background:var(--red-bg);color:var(--red);font-weight:700;border-radius:11px;padding:14px;display:flex;align-items:center;justify-content:center;gap:9px}
+.danger-btn:hover{background:var(--red-bg-hover)}
+.detail-empty{color:var(--muted);text-align:center;padding:50px 10px;line-height:1.6}
+/* ---------- bar massal ---------- */
+#bulkBar{position:absolute;left:50%;bottom:22px;transform:translate(-50%,90px);transition:transform .22s ease;background:var(--panel2);border:1px solid var(--border2);box-shadow:var(--shadow);border-radius:14px;display:flex;align-items:center;gap:16px;padding:11px 12px 11px 18px;z-index:40;white-space:nowrap}
+#bulkBar.show{transform:translate(-50%,0)}
+#bulkBar .info b{display:block}
+#bulkBar .info span{font-size:12.5px;color:var(--muted)}
+.btn{border-radius:10px;padding:10px 18px;font-weight:600;background:var(--panel);border:1px solid var(--border2)}
+.btn:hover{border-color:var(--faint)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.danger{background:var(--red-bg);color:var(--red);border-color:transparent}
+.btn.danger:hover{background:var(--red-bg-hover)}
+.btn:disabled{opacity:.5;cursor:default}
+/* ---------- modal & palet ---------- */
+#overlay{position:fixed;inset:0;background:rgba(5,7,12,.62);display:none;place-items:center;z-index:100;padding:24px}
+#overlay.show{display:grid}
+.modal{background:var(--panel2);border:1px solid var(--border2);border-radius:18px;box-shadow:var(--shadow);width:min(520px,100%);max-height:calc(100vh - 48px);overflow-y:auto;padding:26px;scrollbar-width:thin}
+.modal.wide{width:min(600px,100%)}
+.modal-head{display:flex;align-items:flex-start;gap:12px}
+.modal h2{font-size:20px;letter-spacing:-.01em}
+.modal .x{margin-left:auto;color:var(--muted);width:32px;height:32px;display:grid;place-items:center;border-radius:8px;flex:none}
+.modal .x:hover{background:var(--row-hover);color:var(--text)}
+.modal-sub{color:var(--muted);margin-top:6px;line-height:1.55}
+.review-app{display:flex;align-items:center;gap:14px;padding:18px 0 4px}
+.review-app .app-icon{width:52px;height:52px;border-radius:13px}
+.review-app b{font-size:17px;display:block}
+.review-app span{color:var(--muted);font-size:13px}
+.review-list{margin-top:14px;border-top:1px solid var(--border)}
+.review-row{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--border)}
+.review-row .grow{flex:1;min-width:0}
+.review-row small{display:block;color:var(--muted);margin-top:2px}
+.review-row .amt{font-weight:600;white-space:nowrap}
+.note-row{display:flex;gap:10px;align-items:flex-start;color:var(--muted);padding:14px 2px 2px;line-height:1.5}
+.note-row svg{flex:none;margin-top:1px;color:var(--accent)}
+.estimate{display:flex;justify-content:space-between;align-items:center;background:var(--selected);border-radius:12px;padding:16px 18px;margin-top:18px}
+.estimate b{font-size:15px}
+.estimate .val{color:var(--accent);font-size:17px;font-weight:800}
+.cmd-box{background:var(--sidebar);border:1px solid var(--border2);border-radius:11px;padding:13px 15px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;margin-top:14px;word-break:break-all;line-height:1.6;-webkit-user-select:text;user-select:text}
+.action-list{margin-top:14px;display:flex;flex-direction:column;gap:9px;color:var(--muted);line-height:1.5}
+.action-list div{display:flex;gap:10px}
+.action-list svg{flex:none;margin-top:2px;color:var(--accent)}
+.modal-foot{display:flex;gap:12px;margin-top:24px}
+.modal-foot .btn{flex:1;padding:13px}
+.done-hero{text-align:center;padding:10px 0 4px}
+.done-hero .ring{width:72px;height:72px;border-radius:50%;background:var(--selected);color:var(--accent);display:grid;place-items:center;margin:0 auto 16px}
+.done-hero h2{font-size:22px}
+.done-hero .freed{font-size:30px;font-weight:800;color:var(--accent);margin-top:10px}
+.chip-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{background:var(--panel);border:1px solid var(--border2);border-radius:20px;padding:5px 12px;font-size:12.5px}
+.modal h3{font-size:14px;margin-top:20px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.file-row{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--border)}
+.file-row .grow{flex:1;min-width:0}
+.file-row .path{font-size:12.5px;color:var(--muted);word-break:break-all;margin-top:2px;-webkit-user-select:text;user-select:text}
+.mini-btn{background:var(--panel);border:1px solid var(--border2);border-radius:8px;padding:7px 13px;font-weight:600;flex:none}
+.mini-btn:hover{border-color:var(--faint)}
+/* palet */
+#paletteOverlay{position:fixed;inset:0;background:rgba(5,7,12,.55);display:none;z-index:110;padding:90px 24px 24px}
+#paletteOverlay.show{display:block}
+.palette{width:min(560px,100%);margin:0 auto;background:var(--panel2);border:1px solid var(--border2);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.palette-head{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid var(--border);color:var(--faint)}
+.palette-head input{flex:1;background:none;border:none;outline:none;color:var(--text);font-size:16px;min-width:0}
+.palette-results{max-height:380px;overflow-y:auto;padding:6px}
+.palette-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:10px}
+.palette-item.sel{background:var(--selected)}
+.palette-item .app-icon{width:34px;height:34px;border-radius:9px}
+.palette-item .meta{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+.palette-empty{padding:26px;text-align:center;color:var(--muted)}
+/* halaman lain */
+.simple-wrap{flex:1;overflow-y:auto;margin-top:22px;min-height:0;scrollbar-width:thin;padding-bottom:20px}
+.tinjau-btn{background:var(--panel2);border:1px solid var(--border2);border-radius:9px;padding:8px 22px;font-weight:600}
+.tinjau-btn:hover{border-color:var(--faint)}
+.hist-row{display:flex;align-items:center;gap:14px;padding:15px 12px;border-bottom:1px solid var(--border)}
+.hist-row .grow{flex:1;min-width:0}
+.hist-row small{color:var(--muted);display:block;margin-top:2px}
+.status-chip{font-size:12px;font-weight:700;border-radius:20px;padding:4px 11px;white-space:nowrap}
+.status-chip.ok{background:var(--selected);color:var(--accent)}
+.status-chip.bad{background:var(--red-bg);color:var(--red)}
+.setting-row{display:flex;align-items:center;gap:20px;padding:24px 2px;border-bottom:1px solid var(--border)}
+.setting-row .grow{flex:1}
+.setting-row b{font-size:16px;display:block}
+.setting-row span{color:var(--muted);display:block;margin-top:4px;line-height:1.5}
+.toggle{width:52px;height:30px;border-radius:20px;background:var(--panel2);border:1px solid var(--border2);position:relative;flex:none;transition:background .15s}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--muted);transition:all .15s}
+.toggle.on{background:var(--accent)}
+.toggle.on::after{left:25px;background:var(--accent-ink)}
+.about{margin-top:36px}
+.about h2{font-size:20px;margin-bottom:10px}
+.about p{color:var(--muted);line-height:1.65;max-width:640px}
+.about .btn{margin-top:18px}
+/* toast */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);transition:transform .22s ease;background:var(--panel2);border:1px solid var(--border2);box-shadow:var(--shadow);border-radius:12px;padding:13px 20px;z-index:200;font-weight:500;max-width:min(620px,90vw);text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media (max-width:1120px){#detail{width:272px}#sidebar{width:auto}#app{grid-template-columns:204px 1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="logo" data-tauri-drag-region>
+      <svg width="34" height="34" viewBox="0 0 512 512"><polygon points="256,252 452,330 256,408 60,330" fill="#1d4ed8"/><polygon points="256,178 452,256 256,334 60,256" fill="#2563eb"/><polygon points="256,104 452,182 256,260 60,182" fill="#7db4fc"/></svg>
+      <b>Rinci</b>
+    </div>
+    <div class="nav-label">Pustaka</div>
+    <div id="navLibrary"></div>
+    <div class="nav-sep"></div>
+    <div class="nav-label">Sumber aplikasi</div>
+    <div id="navSources"></div>
+    <div class="spacer"></div>
+    <div id="navSettings"></div>
+    <div class="side-foot">
+      <div class="os-row">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5Z" fill="#0e7490"/><path d="M12 7l4.5 2.5v5L12 17l-4.5-2.5v-5L12 7Z" fill="#2dd4bf"/></svg>
+        <div><b id="osName">CachyOS</b><span id="osSession">Niri · Wayland</span></div>
+      </div>
+      <div class="storage-line"><span>Ruang aplikasi</span><b id="sideTotal">—</b></div>
+      <div class="storage-bar" id="sideBar"></div>
+      <div class="storage-note">Termasuk cache dan data</div>
+    </div>
+  </aside>
+  <div id="main">
+    <div id="topbar" data-tauri-drag-region>
+      <label class="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="text" placeholder="Cari aplikasi atau paket" autocomplete="off">
+        <span class="kbd">Ctrl K</span>
+      </label>
+      <div class="top-actions">
+        <button class="icon-btn" id="rescanBtn" title="Pindai ulang"></button>
+        <button class="icon-btn" id="themeBtn" title="Ganti tema"></button>
+        <div class="win-sep"></div>
+        <button class="icon-btn" id="winMin" title="Minimalkan"></button>
+        <button class="icon-btn" id="winMax" title="Maksimalkan"></button>
+        <button class="icon-btn" id="winClose" title="Tutup"></button>
+      </div>
+    </div>
+    <div id="content">
+      <section id="center"></section>
+      <aside id="detail"></aside>
+      <div id="bulkBar"></div>
+    </div>
+  </div>
+</div>
+<div id="overlay"><div class="modal" id="modal"></div></div>
+<div id="paletteOverlay">
+  <div class="palette">
+    <div class="palette-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="paletteInput" type="text" placeholder="Cari aplikasi" autocomplete="off">
+      <span class="kbd">Esc</span>
+    </div>
+    <div class="palette-results" id="paletteResults"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<script>
+const invoke = (cmd, args) => window.__TAURI__.core.invoke(cmd, args || {});
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const I = {
+  grid:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+  box:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2.7 21 7.5v9L12 21.3 3 16.5v-9L12 2.7Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9.3"/></svg>',
+  broom:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m13 11 7.5-7.5M10.5 8 5 13.5l-2 7 7-2L15.5 13M7 15l2 2"/></svg>',
+  history:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.5 6"/><path d="M3.5 12H7M3.5 12l1-3.5M12 8v4.5l3 1.8"/></svg>',
+  gear:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+  list:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+  sort:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 17l-3.5-3.5M7 17l3.5-3.5M17 20V7M17 7l-3.5 3.5M17 7l3.5 3.5"/></svg>',
+  chevD:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
+  chevR:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>',
+  chevL:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>',
+  check:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>',
+  trash:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6"/></svg>',
+  refresh:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 3v4h-4"/></svg>',
+  sun:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>',
+  moon:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>',
+  minus:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  square:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4.5" y="4.5" width="15" height="15" rx="1.5"/></svg>',
+  x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>',
+  shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 5 5.5v5.7c0 4.4 3 7.6 7 9.3 4-1.7 7-4.9 7-9.3V5.5L12 3Z"/><path d="m9 11.8 2.2 2.2 4-4.2" stroke-linecap="round"/></svg>',
+  deps:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2.8" width="6" height="6" rx="1.5"/><rect x="2.8" y="15.2" width="6" height="6" rx="1.5"/><rect x="15.2" y="15.2" width="6" height="6" rx="1.5"/><path d="M12 8.8v3.4M5.8 15.2v-1.6a1.6 1.6 0 0 1 1.6-1.6h9.2a1.6 1.6 0 0 1 1.6 1.6v1.6"/></svg>',
+  folder:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5h9A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg>',
+  searchBig:'<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+};
+const SRC = {
+  Pacman:{color:"#f5c542", icon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f5c542" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 20 20h-5.2L12 13.4 9.2 20H4L12 3Z"/></svg>'},
+  AUR:{color:"#60a5fa", icon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3.5 20.5 20h-4.6L12 11.8 8.1 20H3.5L12 3.5Z"/></svg>'},
+  Flatpak:{color:"#7db4fc", icon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7db4fc" stroke-width="2" stroke-linejoin="round"><path d="M12 2.7 21 7.5v9L12 21.3 3 16.5v-9L12 2.7Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9.3"/></svg>'},
+  AppImage:{color:"#a78bfa", icon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.1" stroke-linejoin="round"><path d="M12 3.5 21 20H3L12 3.5Z"/><path d="M12 10v4.5M12 17.2h.01" stroke-linecap="round"/></svg>'},
+  Lokal:{color:"#9aa3b2", icon:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5h9A1.5 1.5 0 0 1 21 9v8.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg>'},
+};
+const SORTS = [
+  ["size-desc","Ukuran terbesar"],["size-asc","Ukuran terkecil"],
+  ["name-asc","Nama A–Z"],["name-desc","Nama Z–A"],["newest","Terbaru dipasang"],
+];
+const state = {
+  view:"apps", sourceFilter:"Semua", apps:[], orphans:[], leftovers:[], history:[],
+  config:{light:false, show_orphans:true, protect_config:false},
+  query:"", sort:"size-desc", layout:"list", page:1,
+  selectedId:null, checked:new Set(), loading:true, totalBytes:0,
+  modal:null, review:null, paletteSel:0, paletteItems:[],
+};
+const appTotal = a => (a.size_app||0)+(a.size_cache||0)+(a.size_data||0);
+function fmtSize(b){
+  if(!b) return "0 B";
+  const u=["B","KB","MB","GB","TB"]; let i=0, v=b;
+  while(v>=1024 && i<u.length-1){ v/=1024; i++; }
+  if(i===2 && v>=1000){ v/=1024; i=3; }
+  if(i===0) return v+" B";
+  const s = v>=100 ? Math.round(v).toString() : v.toFixed(v>=10?1:2).replace(".",",").replace(/,0$/,"");
+  return s+" "+u[i];
+}
+const MONTHS=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function fmtDate(ts){
+  if(!ts) return "—";
+  const d=new Date(ts*1000);
+  return String(d.getDate()).padStart(2,"0")+" "+MONTHS[d.getMonth()]+" "+d.getFullYear();
+}
+function fmtDateTime(ts){
+  if(!ts) return "—";
+  const d=new Date(ts*1000);
+  return fmtDate(ts)+" · "+String(d.getHours()).padStart(2,"0")+"."+String(d.getMinutes()).padStart(2,"0");
+}
+const MONO_COLORS=["#2563eb","#7c3aed","#db2777","#ea580c","#059669","#0891b2","#4f46e5","#b45309"];
+function monoColor(name){ let h=0; for(const c of name) h=(h*31+c.charCodeAt(0))>>>0; return MONO_COLORS[h%MONO_COLORS.length]; }
+function iconHtml(app, cls){
+  if(app.icon) return `<div class="${cls}"><img src="${app.icon}" alt=""></div>`;
+  const letter=(app.name||"?").trim().charAt(0).toUpperCase()||"?";
+  return `<div class="${cls} mono" style="background:${monoColor(app.name||"?")}">${esc(letter)}</div>`;
+}
+let toastTimer=null;
+function toast(msg){
+  const t=$("#toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),4200);
+}
+function counts(){
+  const c={Semua:state.apps.length};
+  for(const a of state.apps) c[a.source]=(c[a.source]||0)+1;
+  return c;
+}
+function renderNav(){
+  const c=counts();
+  const lib=[
+    ["apps","Semua aplikasi",I.grid,c.Semua],
+    ...(state.config.show_orphans?[["orphans","Paket yatim",I.box,state.orphans.length]]:[]),
+    ["leftovers","Sisa berkas",I.broom,state.leftovers.length],
+    ["history","Riwayat",I.history,null],
+  ];
+  $("#navLibrary").innerHTML=lib.map(([v,label,ic,n])=>
+    `<button class="nav-item ${state.view===v?"active":""}" data-nav="${v}">${ic}${label}${n===null?"":`<span class="count">${n}</span>`}</button>`).join("");
+  const sources=["Pacman","AUR","Flatpak","AppImage","Lokal"].filter(s=>s!=="Lokal"||c[s]);
+  $("#navSources").innerHTML=sources.map(s=>
+    `<button class="nav-item ${state.view==="apps"&&state.sourceFilter===s?"active":""}" data-source="${s}"><span class="src-dot">${SRC[s].icon}</span>${s}<span class="count">${c[s]||0}</span></button>`).join("");
+  $("#navSettings").innerHTML=
+    `<button class="nav-item ${state.view==="settings"?"active":""}" data-nav="settings">${I.gear}Pengaturan</button>`;
+  document.querySelectorAll("[data-nav]").forEach(b=>b.onclick=()=>{ state.view=b.dataset.nav; if(state.view==="apps") state.sourceFilter="Semua"; state.page=1; render(); });
+  document.querySelectorAll("[data-source]").forEach(b=>b.onclick=()=>{ state.view="apps"; state.sourceFilter=b.dataset.source; state.page=1; render(); });
+  // footer storage
+  $("#sideTotal").textContent=state.loading?"…":fmtSize(state.totalBytes);
+  const bySrc={};
+  for(const a of state.apps) bySrc[a.source]=(bySrc[a.source]||0)+appTotal(a);
+  const tot=Object.values(bySrc).reduce((x,y)=>x+y,0)||1;
+  $("#sideBar").innerHTML=["Pacman","AUR","Flatpak","AppImage","Lokal"]
+    .filter(s=>bySrc[s]).map(s=>`<i style="background:${SRC[s].color};flex:${Math.max(bySrc[s]/tot*100,2)}"></i>`).join("");
+}
+function filteredApps(){
+  let list=state.apps.filter(a=>state.sourceFilter==="Semua"||a.source===state.sourceFilter);
+  const q=state.query.trim().toLowerCase();
+  if(q) list=list.filter(a=>a.name.toLowerCase().includes(q)||a.package.toLowerCase().includes(q));
+  const by={
+    "size-desc":(a,b)=>appTotal(b)-appTotal(a),
+    "size-asc":(a,b)=>appTotal(a)-appTotal(b),
+    "name-asc":(a,b)=>a.name.localeCompare(b.name,"id"),
+    "name-desc":(a,b)=>b.name.localeCompare(a.name,"id"),
+    "newest":(a,b)=>(b.installed_ts||0)-(a.installed_ts||0),
+  };
+  return [...list].sort(by[state.sort]);
+}
+function checkboxHtml(on, attrs){
+  return `<button class="checkbox ${on?"on":""}" ${attrs} aria-label="Pilih">${I.check}</button>`;
+}
+function renderApps(){
+  const list=filteredApps();
+  const perPage=state.layout==="list"?8:12;
+  const pages=Math.max(1,Math.ceil(list.length/perPage));
+  if(state.page>pages) state.page=pages;
+  const start=(state.page-1)*perPage;
+  const pageItems=list.slice(start,start+perPage);
+  const title=state.sourceFilter==="Semua"?"Semua aplikasi":state.sourceFilter;
+  const total=list.reduce((s,a)=>s+appTotal(a),0);
+  const sortLabel=(SORTS.find(s=>s[0]===state.sort)||SORTS[0])[1];
+  let body="";
+  if(state.loading){
+    body=`<div class="empty"><div class="spinner"></div><h2>Memindai aplikasi…</h2><p>Membaca paket Pacman, AUR, Flatpak, dan AppImage di laptop ini.</p></div>`;
+  } else if(!list.length){
+    body=`<div class="empty"><div class="big-ic">${I.searchBig}</div><h2>Tidak ada aplikasi</h2><p>${state.query?`Tidak ada hasil untuk “${esc(state.query)}”. Coba kata kunci lain.`:"Belum ada aplikasi pada sumber ini."}</p></div>`;
+  } else if(state.layout==="list"){
+    const allOn=pageItems.length&&pageItems.every(a=>state.checked.has(a.id));
+    body=`<div class="table-wrap"><table><thead><tr>
+      <th>${checkboxHtml(allOn,'id="checkAll" title="Pilih semua di halaman ini"')}</th>
+      <th>Nama aplikasi</th><th>Sumber</th><th>Dipasang</th><th class="size">Ukuran ${state.sort.startsWith("size")?(state.sort==="size-desc"?"↓":"↑"):""}</th>
+    </tr></thead><tbody>${pageItems.map(a=>`
+      <tr data-app="${esc(a.id)}" class="${a.id===state.selectedId?"selected":""}">
+        <td>${checkboxHtml(state.checked.has(a.id),`data-check="${esc(a.id)}"`)}</td>
+        <td><div class="app-cell">${iconHtml(a,"app-icon")}<div style="min-width:0"><div class="app-name">${esc(a.name)}</div><div class="app-ver">${esc(a.version||"—")}</div></div></div></td>
+        <td><div class="src-cell"><span class="src-dot">${SRC[a.source].icon}</span>${esc(a.source)}</div></td>
+        <td class="muted">${fmtDate(a.installed_ts)}</td>
+        <td class="size">${fmtSize(appTotal(a))}</td>
+      </tr>`).join("")}</tbody></table></div>`;
+  } else {
+    body=`<div class="table-wrap"><div class="grid">${pageItems.map(a=>`
+      <div class="card ${a.id===state.selectedId?"selected":""}" data-app="${esc(a.id)}">
+        ${checkboxHtml(state.checked.has(a.id),`data-check="${esc(a.id)}"`)}
+        ${iconHtml(a,"app-icon")}
+        <div class="app-name">${esc(a.name)}</div>
+        <div class="meta">${esc(a.version||"—")} · ${esc(a.source)}</div>
+        <div class="sz">${fmtSize(appTotal(a))}</div>
+      </div>`).join("")}</div></div>`;
+  }
+  const pager=list.length?`<div class="pager"><span>${start+1}–${Math.min(start+perPage,list.length)} dari ${list.length} aplikasi</span>
+    <div class="pages">
+      <button class="page-btn" data-page="prev" ${state.page<=1?"disabled":""}>${I.chevL}</button>
+      ${pageNumbers(state.page,pages).map(p=>p==="…"?`<span style="padding:0 4px">…</span>`:`<button class="page-btn ${p===state.page?"on":""}" data-page="${p}">${p}</button>`).join("")}
+      <button class="page-btn" data-page="next" ${state.page>=pages?"disabled":""}>${I.chevR}</button>
+    </div></div>`:"";
+  $("#center").innerHTML=`
+    <div class="page-head">
+      <div><h1>${esc(title)}</h1><div class="page-sub">${state.loading?"Memindai…":`${list.length} aplikasi &nbsp;·&nbsp; ${fmtSize(total)}`}</div></div>
+      <div class="head-tools">
+        <div class="dropdown">
+          <button class="drop-btn" id="sortBtn">${I.sort}${esc(sortLabel)}${I.chevD}</button>
+          <div class="drop-menu" id="sortMenu">${SORTS.map(([k,label])=>
+            `<button class="drop-item ${k===state.sort?"sel":""}" data-sort="${k}">${label}${k===state.sort?`<span class="check">${I.check}</span>`:""}</button>`).join("")}
+          </div>
+        </div>
+        <div class="seg">
+          <button id="layoutList" class="${state.layout==="list"?"on":""}" title="Daftar">${I.list}</button>
+          <button id="layoutGrid" class="${state.layout==="grid"?"on":""}" title="Kisi">${I.grid}</button>
+        </div>
+      </div>
+    </div>${body}${pager}`;
+  // events
+  const sortBtn=$("#sortBtn"), sortMenu=$("#sortMenu");
+  sortBtn.onclick=e=>{ e.stopPropagation(); sortMenu.classList.toggle("show"); };
+  sortMenu.querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{ state.sort=b.dataset.sort; state.page=1; render(); });
+  $("#layoutList").onclick=()=>{ state.layout="list"; state.page=1; render(); };
+  $("#layoutGrid").onclick=()=>{ state.layout="grid"; state.page=1; render(); };
+  document.querySelectorAll("[data-app]").forEach(el=>el.onclick=()=>{ state.selectedId=el.dataset.app; render(); });
+  document.querySelectorAll("[data-check]").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    const id=b.dataset.check;
+    state.checked.has(id)?state.checked.delete(id):state.checked.add(id);
+    render();
+  });
+  const ca=$("#checkAll");
+  if(ca) ca.onclick=e=>{
+    e.stopPropagation();
+    const allOn=pageItems.every(a=>state.checked.has(a.id));
+    pageItems.forEach(a=>allOn?state.checked.delete(a.id):state.checked.add(a.id));
+    render();
+  };
+  document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{
+    if(b.dataset.page==="prev") state.page--;
+    else if(b.dataset.page==="next") state.page++;
+    else state.page=parseInt(b.dataset.page,10);
+    render();
+  });
+}
+function pageNumbers(cur,pages){
+  if(pages<=7) return Array.from({length:pages},(_,i)=>i+1);
+  const out=[1];
+  if(cur>3) out.push("…");
+  for(let p=Math.max(2,cur-1);p<=Math.min(pages-1,cur+1);p++) out.push(p);
+  if(cur<pages-2) out.push("…");
+  out.push(pages);
+  return out;
+}
+function selectedApp(){ return state.apps.find(a=>a.id===state.selectedId)||null; }
+function renderDetail(){
+  const d=$("#detail");
+  if(state.view!=="apps"){ d.style.display="none"; return; }
+  d.style.display="";
+  const a=selectedApp();
+  if(!a){
+    d.innerHTML=`<h2>Detail aplikasi</h2><div class="detail-empty">${state.loading?"Memindai aplikasi…":"Pilih aplikasi untuk melihat rincian penyimpanan, dependensi, dan berkas lokalnya."}</div>`;
+    return;
+  }
+  const total=appTotal(a)||1;
+  const seg=(v,color)=>v>0?`<i style="background:${color};flex:${Math.max(v/total*100,2)}"></i>`:"";
+  const sub=[a.publisher,a.category].filter(Boolean).join(" · ");
+  d.innerHTML=`
+    <h2>Detail aplikasi</h2>
+    ${iconHtml(a,"detail-icon")}
+    <div class="detail-name">${esc(a.name)}</div>
+    <div class="detail-sub">${esc(sub)}</div>
+    <div class="detail-rows">
+      <div class="kv"><span>Paket</span><b>${esc(a.package)}</b></div>
+      <div class="kv"><span>Versi</span><b>${esc(a.version||"—")}</b></div>
+      <div class="kv"><span>Sumber</span><b>${esc(a.source)}</b></div>
+      <div class="kv"><span>Dipasang</span><b>${fmtDate(a.installed_ts)}</b></div>
+    </div>
+    <div class="storage-head"><b>Penyimpanan</b><b>${fmtSize(appTotal(a))}</b></div>
+    <div class="seg-bar">${seg(a.size_app,"#7db4fc")}${seg(a.size_cache,"#2dd4bf")}${seg(a.size_data,"#a78bfa")}</div>
+    <div class="legend"><i style="background:#7db4fc"></i>Aplikasi<b>${fmtSize(a.size_app)}</b></div>
+    <div class="legend"><i style="background:#2dd4bf"></i>Cache<b>${a.size_cache?fmtSize(a.size_cache):"—"}</b></div>
+    <div class="legend"><i style="background:#a78bfa"></i>Data pengguna<b>${a.size_data?fmtSize(a.size_data):"—"}</b></div>
+    <button class="link-row" id="depsBtn">${I.deps}Dependensi${a.deps.length||a.required_by.length?`<span class="badge">${a.deps.length} · dibutuhkan ${a.required_by.length}</span>`:""}<span class="chev">${I.chevR}</span></button>
+    <button class="link-row" id="filesBtn">${I.folder}Berkas lokal${a.local_files.length?`<span class="badge">${a.local_files.length}</span>`:""}<span class="chev">${I.chevR}</span></button>
+    <div style="height:18px"></div>
+    <button class="danger-btn" id="removeBtn">${I.trash}Hapus aplikasi</button>`;
+  $("#depsBtn").onclick=()=>openDeps(a);
+  $("#filesBtn").onclick=()=>openLocalFiles(a);
+  $("#removeBtn").onclick=()=>openReview([a]);
+}
+function renderBulk(){
+  const bar=$("#bulkBar");
+  const items=state.apps.filter(a=>state.checked.has(a.id));
+  if(state.view!=="apps"||!items.length){ bar.className=""; bar.innerHTML=""; return; }
+  const total=items.reduce((s,a)=>s+appTotal(a),0);
+  bar.className="show";
+  bar.innerHTML=`<div class="info"><b>${items.length} aplikasi dipilih</b><span>Total ${fmtSize(total)}</span></div>
+    <button class="btn" id="bulkClear">Batal pilih</button>
+    <button class="btn danger" id="bulkRemove">${"Hapus terpilih"}</button>`;
+  $("#bulkClear").onclick=()=>{ state.checked.clear(); render(); };
+  $("#bulkRemove").onclick=()=>openReview(items);
+}
+function renderOrphans(){
+  const total=state.orphans.reduce((s,o)=>s+o.size,0);
+  let body;
+  if(state.loading) body=`<div class="empty"><div class="spinner"></div><h2>Memindai…</h2></div>`;
+  else if(!state.orphans.length) body=`<div class="empty"><div class="big-ic">${I.box}</div><h2>Tidak ada paket yatim</h2><p>Semua dependensi masih dibutuhkan paket lain. Bersih.</p></div>`;
+  else body=`<div class="simple-wrap"><table><thead><tr><th>Paket</th><th>Keterangan</th><th class="size">Ukuran</th><th style="text-align:right">Tindakan</th></tr></thead>
+    <tbody>${state.orphans.map((o,i)=>`<tr data-orphan-row="${i}" style="cursor:default">
+      <td><div class="app-cell"><span class="src-dot" style="color:var(--accent)">${I.box}</span><div><div class="app-name">${esc(o.name)}</div><div class="app-ver">${esc(o.version)}</div></div></div></td>
+      <td class="muted" style="white-space:normal">${esc(o.desc||"—")}</td>
+      <td class="size">${fmtSize(o.size)}</td>
+      <td style="text-align:right"><button class="tinjau-btn" data-orphan="${i}">Tinjau</button></td>
+    </tr>`).join("")}</tbody></table></div>`;
+  $("#center").innerHTML=`<div class="page-head"><div><h1>Paket yatim</h1>
+    <div class="page-sub">Dependensi yang tidak lagi dibutuhkan paket lain. Periksa sebelum menghapus.${state.orphans.length?` &nbsp;·&nbsp; ${state.orphans.length} paket · ${fmtSize(total)}`:""}</div></div></div>${body}`;
+  document.querySelectorAll("[data-orphan]").forEach(b=>b.onclick=()=>openOrphanReview(state.orphans[+b.dataset.orphan]));
+}
+function renderLeftovers(){
+  const total=state.leftovers.reduce((s,o)=>s+o.size,0);
+  let body;
+  if(state.loading) body=`<div class="empty"><div class="spinner"></div><h2>Memindai…</h2></div>`;
+  else if(!state.leftovers.length) body=`<div class="empty"><div class="big-ic">${I.broom}</div><h2>Tidak ada sisa berkas</h2><p>Tidak ditemukan cache atau konfigurasi dari aplikasi yang sudah tidak terpasang.</p></div>`;
+  else body=`<div class="simple-wrap"><table><thead><tr><th>Nama</th><th>Keterangan</th><th class="size">Ukuran</th><th style="text-align:right">Tindakan</th></tr></thead>
+    <tbody>${state.leftovers.map((o,i)=>`<tr style="cursor:default">
+      <td><div class="app-cell"><span class="src-dot" style="color:var(--accent)">${o.kind==="Cache"?I.box:I.folder}</span><div><div class="app-name">${esc(o.name)}</div><div class="app-ver">${esc(o.path)}</div></div></div></td>
+      <td class="muted" style="white-space:normal">${esc(o.note)}</td>
+      <td class="size">${fmtSize(o.size)}</td>
+      <td style="text-align:right"><button class="tinjau-btn" data-leftover="${i}">Tinjau</button></td>
+    </tr>`).join("")}</tbody></table></div>`;
+  $("#center").innerHTML=`<div class="page-head"><div><h1>Sisa berkas</h1>
+    <div class="page-sub">Cache dan konfigurasi yang tampaknya ditinggalkan aplikasi yang sudah dihapus. Periksa dulu sebelum menghapus — hasil deteksi bisa keliru.${state.leftovers.length?` &nbsp;·&nbsp; ${state.leftovers.length} item · ${fmtSize(total)}`:""}</div></div></div>${body}`;
+  document.querySelectorAll("[data-leftover]").forEach(b=>b.onclick=()=>openLeftoverReview(state.leftovers[+b.dataset.leftover]));
+}
+function renderHistory(){
+  let body;
+  if(!state.history.length) body=`<div class="empty"><div class="big-ic">${I.history}</div><h2>Belum ada riwayat</h2><p>Penghapusan yang kamu lakukan lewat Rinci akan tercatat di sini.</p></div>`;
+  else body=`<div class="simple-wrap">${state.history.map(h=>`
+    <div class="hist-row">
+      <span class="src-dot" style="color:var(--muted)">${I.trash}</span>
+      <div class="grow"><b>${esc(h.name)}</b><small>${esc(h.source)} · ${fmtDateTime(h.ts)}</small></div>
+      <b>${h.freed?fmtSize(h.freed):"—"}</b>
+      <span class="status-chip ${h.status==="selesai"?"ok":"bad"}">${h.status==="selesai"?"Selesai":"Tidak selesai"}</span>
+    </div>`).join("")}</div>`;
+  $("#center").innerHTML=`<div class="page-head"><div><h1>Riwayat</h1>
+    <div class="page-sub">Catatan penghapusan lewat Rinci.</div></div>
+    ${state.history.length?`<div class="head-tools"><button class="btn" id="clearHist">Bersihkan riwayat</button></div>`:""}</div>${body}`;
+  const ch=$("#clearHist");
+  if(ch) ch.onclick=async()=>{ await invoke("clear_history"); state.history=[]; render(); toast("Riwayat dibersihkan."); };
+}
+function renderSettings(){
+  const c=state.config;
+  const row=(key,title,desc)=>`<div class="setting-row"><div class="grow"><b>${title}</b><span>${desc}</span></div>
+    <button class="toggle ${c[key]?"on":""}" data-setting="${key}" aria-label="${title}"></button></div>`;
+  $("#center").innerHTML=`<div class="page-head"><div><h1>Pengaturan</h1>
+    <div class="page-sub">Sesuaikan tampilan dan pilihan pemeriksaan.</div></div></div>
+    <div class="simple-wrap">
+      ${row("light","Tema terang","Gunakan tampilan terang untuk semua halaman.")}
+      ${row("show_orphans","Tampilkan paket yatim","Sertakan dependensi yang tidak terpakai dalam hasil pemindaian.")}
+      ${row("protect_config","Lindungi konfigurasi","Blokir penghapusan sisa konfigurasi dan preferensi aplikasi.")}
+      <div class="about">
+        <h2>Rinci untuk CachyOS</h2>
+        <p>Rinci membaca data asli laptop ini: paket Pacman dan AUR, Flatpak, AppImage, beserta cache dan data penggunanya. Menghapus paket Pacman/AUR membuka terminal untuk menjalankan <b>sudo pacman -R</b> — kata sandi hanya dimasukkan di terminal, tidak pernah diminta atau disimpan Rinci. Cache, AppImage, dan sisa berkas dipindah ke Trash sehingga masih bisa dipulihkan. Data pengguna dan dependensi selalu disimpan.</p>
+        <p style="margin-top:10px">Rinci versi 1.0.0</p>
+        <button class="btn" id="rescanBtn2">Pindai ulang sekarang</button>
+      </div>
+    </div>`;
+  document.querySelectorAll("[data-setting]").forEach(b=>b.onclick=async()=>{
+    const k=b.dataset.setting;
+    state.config[k]=!state.config[k];
+    applyTheme();
+    await invoke("set_config",{config:state.config});
+    if(k==="show_orphans"&&!state.config.show_orphans&&state.view==="orphans") state.view="apps";
+    render();
+  });
+  $("#rescanBtn2").onclick=()=>rescan();
+}
+function render(){
+  renderNav();
+  if(state.view==="apps") renderApps();
+  else if(state.view==="orphans") renderOrphans();
+  else if(state.view==="leftovers") renderLeftovers();
+  else if(state.view==="history") renderHistory();
+  else renderSettings();
+  renderDetail();
+  renderBulk();
+}
+/* ---------- modal ---------- */
+function openModal(html, wide){
+  const m=$("#modal");
+  m.className="modal"+(wide?" wide":"");
+  m.innerHTML=html;
+  $("#overlay").classList.add("show");
+  state.modal=true;
+}
+function closeModal(){
+  $("#overlay").classList.remove("show");
+  $("#modal").innerHTML="";
+  state.modal=null; state.review=null;
+}
+const modalHead=(title,sub)=>`<div class="modal-head"><div><h2>${title}</h2>${sub?`<div class="modal-sub">${sub}</div>`:""}</div>
+  <button class="x" data-close>${I.x}</button></div>`;
+function bindClose(){ document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal); }
+function openDeps(a){
+  openModal(`${modalHead("Dependensi",esc(a.name)+" · "+esc(a.package))}
+    <h3>Dibutuhkan aplikasi ini (${a.deps.length})</h3>
+    ${a.deps.length?`<div class="chip-list">${a.deps.map(d=>`<span class="chip">${esc(d)}</span>`).join("")}</div>`:`<div class="modal-sub">Tidak ada dependensi paket tercatat.</div>`}
+    <h3>Dibutuhkan oleh (${a.required_by.length})</h3>
+    ${a.required_by.length?`<div class="chip-list">${a.required_by.map(d=>`<span class="chip">${esc(d)}</span>`).join("")}</div>`:`<div class="modal-sub">Tidak ada paket lain yang membutuhkan paket ini.</div>`}
+    <div class="note-row">${I.shield}<div>Dependensi tetap disimpan saat aplikasi dihapus. Paket yang menjadi yatim akan muncul di halaman Paket yatim.</div></div>
+    <div class="modal-foot"><button class="btn" data-close>Tutup</button></div>`, true);
+  bindClose();
+}
+function openLocalFiles(a){
+  openModal(`${modalHead("Berkas lokal",esc(a.name))}
+    ${a.local_files.length?a.local_files.map(f=>`
+      <div class="file-row"><span class="src-dot" style="color:var(--accent)">${f.kind==="Cache"?I.box:I.folder}</span>
+        <div class="grow"><b>${esc(f.kind)}</b> · ${fmtSize(f.size)}<div class="path">${esc(f.path)}</div></div>
+        <button class="mini-btn" data-open="${esc(f.path)}">Buka folder</button>
+      </div>`).join(""):`<div class="modal-sub" style="margin-top:14px">Tidak ditemukan folder cache, konfigurasi, atau data untuk aplikasi ini.</div>`}
+    <div class="modal-foot"><button class="btn" data-close>Tutup</button></div>`, true);
+  bindClose();
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=async()=>{
+    try{ await invoke("open_path",{path:b.dataset.open}); }
+    catch(e){ toast(String(e)); }
+  });
+}
+/* ---------- tinjau & konfirmasi hapus aplikasi ---------- */
+function openReview(items){
+  state.review={kind:"apps",items,deleteCache:false};
+  renderReview();
+}
+function reviewEstimate(r){
+  return r.items.reduce((s,a)=>s+a.size_app+(r.deleteCache?a.size_cache:0),0);
+}
+function renderReview(){
+  const r=state.review, items=r.items;
+  const cacheTotal=items.reduce((s,a)=>s+a.size_cache,0);
+  const head=items.length===1
+    ?`<div class="review-app">${iconHtml(items[0],"app-icon")}<div><b>${esc(items[0].name)}</b><span>${esc(items[0].source)} · ${esc(items[0].package)}</span></div></div>`
+    :`<div class="review-list" style="border-top:none">${items.map(a=>`
+        <div class="review-row">${iconHtml(a,"app-icon")}<div class="grow"><b>${esc(a.name)}</b><small>${esc(a.source)} · ${esc(a.package)}</small></div><span class="amt">${fmtSize(a.size_app)}</span></div>`).join("")}</div>`;
+  openModal(`${modalHead(items.length===1?"Tinjau penghapusan":"Tinjau penghapusan massal")}
+    ${head}
+    <div class="review-list">
+      <div class="review-row"><span style="color:var(--accent)">${I.check}</span>
+        <div class="grow"><b>Berkas aplikasi</b></div>
+        <span class="amt">${fmtSize(items.reduce((s,a)=>s+a.size_app,0))}</span></div>
+      <div class="review-row">${checkboxHtml(r.deleteCache,'id="cacheCheck"')}
+        <div class="grow"><b>Hapus cache juga</b><small>Cache dipindah ke Trash, masih bisa dipulihkan.</small></div>
+        <span class="amt">${cacheTotal?fmtSize(cacheTotal):"—"}</span></div>
+    </div>
+    <div class="note-row">${I.shield}<div>Data pengguna dan dependensi tetap disimpan.</div></div>
+    <div class="estimate"><b>Estimasi ruang bebas</b><span class="val">${fmtSize(reviewEstimate(r))}</span></div>
+    <div class="modal-foot"><button class="btn" data-close>Batal</button>
+    <button class="btn primary" id="reviewNext">Lanjutkan</button></div>`);
+  bindClose();
+  $("#cacheCheck").onclick=()=>{ r.deleteCache=!r.deleteCache; renderReview(); };
+  $("#reviewNext").onclick=renderConfirm;
+}
+function confirmActions(r){
+  const acts=[]; const pacman=[];
+  for(const a of r.items){
+    if(a.source==="Pacman"||a.source==="AUR"){ if(!pacman.includes(a.package)) pacman.push(a.package); }
+    else if(a.source==="Flatpak") acts.push(`Flatpak ${a.package} dihapus dengan perintah flatpak uninstall.`);
+    else acts.push(`${a.name} dipindah ke Trash (${a.exec_path||a.desktop_path}).`);
+  }
+  const lines=[];
+  if(pacman.length) lines.push({cmd:`sudo pacman -R -- ${pacman.join(" ")}`,
+    text:"Terminal akan dibuka untuk menjalankan perintah ini. Masukkan kata sandi sudo di terminal. Dependensi dan konfigurasi tidak ikut dihapus."});
+  for(const t of acts) lines.push({text:t});
+  if(r.deleteCache) lines.push({text:"Folder cache aplikasi terpilih dipindah ke Trash."});
+  lines.push({text:"Data pengguna tetap disimpan."});
+  return lines;
+}
+function renderConfirm(){
+  const r=state.review;
+  const lines=confirmActions(r);
+  openModal(`${modalHead("Konfirmasi penghapusan",
+      r.items.length===1?`Kamu akan menghapus ${esc(r.items[0].name)}.`:`Kamu akan menghapus ${r.items.length} aplikasi.`)}
+    ${lines.filter(l=>l.cmd).map(l=>`<div class="cmd-box">${esc(l.cmd)}</div>`).join("")}
+    <div class="action-list">${lines.map(l=>`<div>${I.shield}<span>${esc(l.text)}</span></div>`).join("")}</div>
+    <div class="estimate"><b>Estimasi ruang bebas</b><span class="val">${fmtSize(reviewEstimate(r))}</span></div>
+    <div class="modal-foot"><button class="btn" id="confirmBack">Kembali</button>
+    <button class="btn danger" id="confirmGo">Hapus sekarang</button></div>`);
+  bindClose();
+  $("#confirmBack").onclick=renderReview;
+  $("#confirmGo").onclick=executeRemoval;
+}
+async function executeRemoval(){
+  const r=state.review;
+  const btn=$("#confirmGo"); if(btn){ btn.disabled=true; btn.textContent="Memproses…"; }
+  const items=r.items.map(a=>({name:a.name,source:a.source,package:a.package,
+    size_app:a.size_app,size_cache:a.size_cache,cache_paths:a.cache_paths||[],
+    exec_path:a.exec_path||"",desktop_path:a.desktop_path||""}));
+  let res;
+  try{ res=await invoke("remove_apps",{items,deleteCache:r.deleteCache}); }
+  catch(e){ toast("Gagal: "+e); closeModal(); return; }
+  state.checked.clear();
+  const doneFreed=(res.done||[]).reduce((s,d)=>s+d.freed,0);
+  if(res.pending_packages&&res.pending_packages.length){
+    openWaiting({
+      packages:res.pending_packages, names:res.pending_names, source:"Pacman/AUR",
+      freed:res.pending_freed, cachePaths:res.pending_cache_paths||[],
+      command:res.command, alreadyFreed:doneFreed, errors:res.errors||[],
+    });
+  } else {
+    closeModal();
+    if(res.done&&res.done.length) openDone(doneFreed,res.done.map(d=>d.name),res.errors||[]);
+    else if(res.errors&&res.errors.length) toast(res.errors[0]);
+    await refreshData();
+  }
+}
+function openOrphanReview(o){
+  state.review={kind:"orphan",orphan:o,items:[],deleteCache:false};
+  openModal(`${modalHead("Tinjau paket yatim")}
+    <div class="review-app"><div class="app-icon" style="background:var(--selected);color:var(--accent)">${I.box}</div>
+      <div><b>${esc(o.name)}</b><span>${esc(o.version)} · ${esc(o.desc||"")}</span></div></div>
+    <div class="review-list">
+      <div class="review-row"><span style="color:var(--accent)">${I.check}</span>
+        <div class="grow"><b>Berkas paket</b></div><span class="amt">${fmtSize(o.size)}</span></div>
+    </div>
+    <div class="note-row">${I.shield}<div>Paket ini tidak lagi dibutuhkan paket lain. Konfigurasi tetap disimpan.</div></div>
+    <div class="estimate"><b>Estimasi ruang bebas</b><span class="val">${fmtSize(o.size)}</span></div>
+    <div class="modal-foot"><button class="btn" data-close>Batal</button>
+    <button class="btn primary" id="orphanNext">Lanjutkan</button></div>`);
+  bindClose();
+  $("#orphanNext").onclick=()=>{
+    openModal(`${modalHead("Konfirmasi penghapusan",`Kamu akan menghapus paket yatim ${esc(o.name)}.`)}
+      <div class="cmd-box">sudo pacman -R -- ${esc(o.name)}</div>
+      <div class="action-list"><div>${I.shield}<span>Terminal akan dibuka untuk menjalankan perintah ini. Masukkan kata sandi sudo di terminal.</span></div></div>
+      <div class="estimate"><b>Estimasi ruang bebas</b><span class="val">${fmtSize(o.size)}</span></div>
+      <div class="modal-foot"><button class="btn" data-close>Batal</button>
+      <button class="btn danger" id="orphanGo">Hapus sekarang</button></div>`);
+    bindClose();
+    $("#orphanGo").onclick=async()=>{
+      try{
+        const res=await invoke("remove_orphans",{names:[o.name]});
+        openWaiting({packages:res.pending_packages,names:[o.name],source:"Paket yatim",
+          freed:o.size,cachePaths:[],command:res.command,alreadyFreed:0,errors:[]});
+      }catch(e){ toast("Gagal: "+e); closeModal(); }
+    };
+  };
+}
+function openLeftoverReview(o){
+  const blocked=o.kind==="Konfigurasi"&&state.config.protect_config;
+  openModal(`${modalHead("Tinjau sisa berkas")}
+    <div class="review-app"><div class="app-icon" style="background:var(--selected);color:var(--accent)">${o.kind==="Cache"?I.box:I.folder}</div>
+      <div><b>${esc(o.name)}</b><span>${esc(o.kind)} · ${esc(o.path)}</span></div></div>
+    <div class="review-list">
+      <div class="review-row"><span style="color:var(--accent)">${I.check}</span>
+        <div class="grow"><b>Folder ${esc(o.kind.toLowerCase())}</b><small>${esc(o.note)}. Dipindah ke Trash, masih bisa dipulihkan.</small></div>
+        <span class="amt">${fmtSize(o.size)}</span></div>
+    </div>
+    ${blocked?`<div class="note-row">${I.shield}<div>Lindungi konfigurasi sedang aktif, jadi sisa konfigurasi tidak bisa dihapus. Matikan dulu di Pengaturan bila memang yakin.</div></div>`
+      :`<div class="note-row">${I.shield}<div>Periksa dulu isinya bila ragu — deteksi sisa berkas adalah perkiraan.</div></div>`}
+    <div class="estimate"><b>Estimasi ruang bebas</b><span class="val">${fmtSize(o.size)}</span></div>
+    <div class="modal-foot"><button class="btn" data-close>Batal</button>
+    <button class="btn danger" id="leftoverGo" ${blocked?"disabled":""}>Pindah ke Trash</button></div>`);
+  bindClose();
+  const go=$("#leftoverGo");
+  if(go&&!blocked) go.onclick=async()=>{
+    go.disabled=true; go.textContent="Memproses…";
+    try{
+      await invoke("remove_leftover",{path:o.path,name:o.name,kind:o.kind,size:o.size});
+      closeModal();
+      openDone(o.size,[o.name],[]);
+      await refreshData();
+    }catch(e){ toast(String(e)); closeModal(); }
+  };
+}
+/* ---------- menunggu terminal ---------- */
+let waitTimer=null;
+function openWaiting(w){
+  openModal(`${modalHead("Menunggu penghapusan di terminal")}
+    <div class="cmd-box">${esc(w.command)}</div>
+    <div class="action-list">
+      <div>${I.shield}<span>Selesaikan perintah di jendela terminal yang terbuka (masukkan kata sandi sudo, lalu konfirmasi pacman). Rinci memantau hasilnya dan akan mencatat ke riwayat.</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-top:20px;color:var(--muted)">
+      <div class="spinner" style="width:22px;height:22px;border-width:2.5px"></div><span id="waitStatus">Memantau paket ${esc(w.packages.join(", "))}…</span>
+    </div>
+    <div class="modal-foot"><button class="btn" id="waitCancel">Batalkan pemantauan</button>
+    <button class="btn primary" id="waitCheck">Periksa sekarang</button></div>`);
+  const started=Date.now();
+  const finish=async(success)=>{
+    clearInterval(waitTimer); waitTimer=null;
+    try{
+      await invoke("finalize_removal",{names:w.names,source:w.source,freed:w.freed,
+        success,cachePaths:success?w.cachePaths:[]});
+    }catch(e){ /* riwayat tetap dicoba backend */ }
+    closeModal();
+    if(success){
+      openDone(w.freed+(w.alreadyFreed||0),w.names,w.errors||[]);
+      toast("Penghapusan selesai dan tercatat di riwayat.");
+    } else {
+      toast("Penghapusan tidak selesai — tercatat di riwayat sebagai tidak selesai.");
+    }
+    await refreshData();
+  };
+  const check=async()=>{
+    let still=[];
+    try{ still=await invoke("check_removal",{packages:w.packages}); }catch(e){ return; }
+    if(!still.length){ finish(true); return; }
+    if(Date.now()-started>5*60*1000){ finish(false); }
+  };
+  clearInterval(waitTimer);
+  waitTimer=setInterval(check,2000);
+  $("#waitCheck").onclick=async()=>{
+    let still=[];
+    try{ still=await invoke("check_removal",{packages:w.packages}); }catch(e){}
+    if(!still.length) finish(true);
+    else { const s=$("#waitStatus"); if(s) s.textContent="Paket masih terpasang. Selesaikan dulu perintah di terminal."; }
+  };
+  $("#waitCancel").onclick=async()=>{
+    let still=[];
+    try{ still=await invoke("check_removal",{packages:w.packages}); }catch(e){}
+    finish(!still.length);
+  };
+}
+function openDone(freed,names,errors){
+  openModal(`<div class="done-hero">
+      <div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg></div>
+      <h2>Penghapusan selesai</h2>
+      <div class="modal-sub">${esc(names.join(", "))}</div>
+      <div class="freed">${fmtSize(freed)}</div>
+      <div class="modal-sub">ruang dibebaskan (estimasi)</div>
+    </div>
+    ${errors&&errors.length?`<div class="action-list">${errors.map(e=>`<div>${I.shield}<span>${esc(e)}</span></div>`).join("")}</div>`:""}
+    <div class="modal-foot"><button class="btn" data-close>Tutup</button>
+    <button class="btn primary" id="doneHistory">Lihat riwayat</button></div>`);
+  bindClose();
+  $("#doneHistory").onclick=()=>{ closeModal(); state.view="history"; render(); };
+}
+/* ---------- palet Ctrl+K ---------- */
+function openPalette(){
+  $("#paletteOverlay").classList.add("show");
+  const inp=$("#paletteInput"); inp.value=""; state.paletteSel=0;
+  renderPalette("");
+  setTimeout(()=>inp.focus(),30);
+}
+function closePalette(){ $("#paletteOverlay").classList.remove("show"); }
+function renderPalette(q){
+  q=q.trim().toLowerCase();
+  let items=state.apps.filter(a=>!q||a.name.toLowerCase().includes(q)||a.package.toLowerCase().includes(q));
+  items=items.slice(0,8);
+  state.paletteItems=items;
+  if(state.paletteSel>=items.length) state.paletteSel=Math.max(0,items.length-1);
+  $("#paletteResults").innerHTML=items.length?items.map((a,i)=>`
+    <button class="palette-item ${i===state.paletteSel?"sel":""}" data-pal="${esc(a.id)}">
+      ${iconHtml(a,"app-icon")}
+      <span><b>${esc(a.name)}</b><div class="app-ver">${esc(a.package)}</div></span>
+      <span class="meta">${esc(a.source)} · ${fmtSize(appTotal(a))}</span>
+    </button>`).join("")
+    :`<div class="palette-empty">Tidak ada aplikasi yang cocok.</div>`;
+  document.querySelectorAll("[data-pal]").forEach(b=>b.onclick=()=>choosePalette(b.dataset.pal));
+}
+function choosePalette(id){
+  closePalette();
+  state.view="apps"; state.sourceFilter="Semua"; state.query=""; $("#searchInput").value="";
+  state.selectedId=id;
+  const list=filteredApps();
+  const idx=list.findIndex(a=>a.id===id);
+  if(idx>=0) state.page=Math.floor(idx/(state.layout==="list"?8:12))+1;
+  render();
+}
+/* ---------- data & tema ---------- */
+function applyTheme(){
+  document.documentElement.dataset.theme=state.config.light?"light":"dark";
+  $("#themeBtn").innerHTML=state.config.light?I.moon:I.sun;
+}
+async function refreshData(){
+  const [scan,hist]=await Promise.all([invoke("scan"),invoke("get_history")]);
+  state.apps=scan.apps||[]; state.orphans=scan.orphans||[]; state.leftovers=scan.leftovers||[];
+  state.totalBytes=scan.total_bytes||0; state.history=hist||[];
+  if(scan.os_name) $("#osName").textContent=scan.os_name;
+  if(scan.session) $("#osSession").textContent=scan.session;
+  state.checked=new Set([...state.checked].filter(id=>state.apps.some(a=>a.id===id)));
+  if(!state.apps.some(a=>a.id===state.selectedId))
+    state.selectedId=state.apps.length?filteredApps()[0]?.id||state.apps[0].id:null;
+  state.loading=false;
+  render();
+}
+async function rescan(){
+  const btn=$("#rescanBtn"); btn.classList.add("spinning");
+  try{ await refreshData(); toast("Pemindaian selesai."); }
+  catch(e){ toast("Pemindaian gagal: "+e); }
+  btn.classList.remove("spinning");
+}
+function winCtl(action){
+  try{
+    const w=window.__TAURI__.window.getCurrentWindow();
+    if(action==="min") w.minimize();
+    else if(action==="max") w.toggleMaximize();
+    else w.close();
+  }catch(e){ /* di luar Tauri (harness) abaikan */ }
+}
+async function init(){
+  $("#rescanBtn").innerHTML=I.refresh;
+  $("#winMin").innerHTML=I.minus;
+  $("#winMax").innerHTML=I.square;
+  $("#winClose").innerHTML=I.x;
+  applyTheme();
+  render();
+  try{
+    state.config=await invoke("get_config");
+    applyTheme();
+    await refreshData();
+  }catch(e){
+    state.loading=false; render();
+    toast("Gagal memindai: "+e);
+  }
+}
+$("#searchInput").addEventListener("input",e=>{
+  state.query=e.target.value; state.page=1;
+  if(state.view!=="apps") state.view="apps";
+  render();
+});
+$("#rescanBtn").onclick=rescan;
+$("#themeBtn").onclick=async()=>{
+  state.config.light=!state.config.light;
+  applyTheme();
+  try{ await invoke("set_config",{config:state.config}); }catch(e){}
+  if(state.view==="settings") render();
+};
+$("#winMin").onclick=()=>winCtl("min");
+$("#winMax").onclick=()=>winCtl("max");
+$("#winClose").onclick=()=>winCtl("close");
+$("#overlay").addEventListener("mousedown",e=>{ if(e.target.id==="overlay"&&!waitTimer) closeModal(); });
+$("#paletteOverlay").addEventListener("mousedown",e=>{ if(e.target.id==="paletteOverlay") closePalette(); });
+$("#paletteInput").addEventListener("input",e=>{ state.paletteSel=0; renderPalette(e.target.value); });
+document.addEventListener("mousedown",e=>{
+  const menu=$("#sortMenu");
+  if(menu&&menu.classList.contains("show")&&!e.target.closest(".dropdown")) menu.classList.remove("show");
+});
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){ e.preventDefault(); openPalette(); return; }
+  const paletteOpen=$("#paletteOverlay").classList.contains("show");
+  if(paletteOpen){
+    if(e.key==="Escape") closePalette();
+    else if(e.key==="ArrowDown"){ e.preventDefault(); state.paletteSel=Math.min(state.paletteSel+1,state.paletteItems.length-1); renderPalette($("#paletteInput").value); }
+    else if(e.key==="ArrowUp"){ e.preventDefault(); state.paletteSel=Math.max(state.paletteSel-1,0); renderPalette($("#paletteInput").value); }
+    else if(e.key==="Enter"){ const it=state.paletteItems[state.paletteSel]; if(it) choosePalette(it.id); }
+    return;
+  }
+  if(e.key==="Escape"){
+    const menu=$("#sortMenu");
+    if(menu&&menu.classList.contains("show")){ menu.classList.remove("show"); return; }
+    if(state.modal&&!waitTimer) closeModal();
+  }
+});
+init();
+</script>
+</body>
+</html>
