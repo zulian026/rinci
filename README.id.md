@@ -64,6 +64,24 @@ tanpa npm dan tanpa CDN. ([English README](README.md))
 - Dirancang untuk CachyOS/Arch dengan sesi Wayland; distro berbasis Arch
   lain seharusnya jalan, distro lain belum teruji.
 
+## Unduh
+
+Binary siap pakai ada di
+[halaman releases](https://github.com/zulian026/rinci/releases) — saat ini
+[v1.0.0](https://github.com/zulian026/rinci/releases/tag/v1.0.0):
+
+```sh
+# unduh rinci-v1.0.0-linux-x86_64.tar.gz dan berkas .sha256-nya, lalu:
+sha256sum -c rinci-v1.0.0-linux-x86_64.tar.gz.sha256
+tar -xzf rinci-v1.0.0-linux-x86_64.tar.gz
+cd rinci-v1.0.0-linux-x86_64
+./install.sh   # pasang user-local, tanpa sudo
+```
+
+Binary dibangun di CachyOS (glibc 2.44; simbol tertinggi yang dibutuhkan
+GLIBC_2.39) dan link dinamis ke `webkit2gtk-4.1` dan `gtk3`. Di distro
+yang lebih lama, pasang dari source saja.
+
 ## Pasang dari source
 
 Prasyarat (Arch/CachyOS):

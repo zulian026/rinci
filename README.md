@@ -66,6 +66,24 @@ Indonesian. ([README bahasa Indonesia](README.id.md))
 - Designed for CachyOS/Arch with a Wayland session; other Arch-based
   systems should work, other distros are untested.
 
+## Download
+
+Prebuilt binaries are on the
+[releases page](https://github.com/zulian026/rinci/releases) — currently
+[v1.0.0](https://github.com/zulian026/rinci/releases/tag/v1.0.0):
+
+```sh
+# download rinci-v1.0.0-linux-x86_64.tar.gz and its .sha256 file, then:
+sha256sum -c rinci-v1.0.0-linux-x86_64.tar.gz.sha256
+tar -xzf rinci-v1.0.0-linux-x86_64.tar.gz
+cd rinci-v1.0.0-linux-x86_64
+./install.sh   # user-local install, no sudo
+```
+
+The binary was built on CachyOS (glibc 2.44; highest required symbol
+GLIBC_2.39) and links dynamically against `webkit2gtk-4.1` and `gtk3`.
+On older distributions, install from source instead.
+
 ## Install from source
 
 Prerequisites (Arch/CachyOS):
